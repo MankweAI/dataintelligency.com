@@ -10,25 +10,22 @@ export function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          <Link href="/#overview" className="nav-link">
-            Overview
-          </Link>
           <Link href="/#captures" className="nav-link">
-            How Clones Are Killed
+            Search walkthrough
           </Link>
           <Link href="/#anatomy" className="nav-link">
-            Why Manual Fails
+            Why it matters
           </Link>
           <Link href="/#deliverable" className="nav-link">
-            Protection Suite
+            Account dossier
           </Link>
           <Link href="/#faq" className="nav-link">
             FAQ
           </Link>
         </nav>
 
-        <Link href="/portal" className="nav-portal-btn">
-          <span>Client Portal</span>
+        <Link href="/#request-dossier" className="nav-portal-btn">
+          <span>Request a dossier</span>
           <span aria-hidden="true">→</span>
         </Link>
       </div>

@@ -2,17 +2,16 @@
 
 import { FormEvent, useState } from "react";
 
-const SCOPE_OPTIONS = [
-  "Free Sample Clone Takedown",
-  "Full Clone Ring Cleanup ($499 Sprint)",
-  "Ongoing 24/7 Monitoring ($399/mo)",
-  "3P Marketplace / Impersonation Ads",
+const REQUEST_OPTIONS = [
+  "Request a sample dossier",
+  "Check one distributor",
+  "Check multiple distributors",
 ];
 
 export function InquiryForm() {
   const [domain, setDomain] = useState("");
   const [email, setEmail] = useState("");
-  const [scope, setScope] = useState(SCOPE_OPTIONS[0]);
+  const [request, setRequest] = useState(REQUEST_OPTIONS[0]);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
@@ -22,11 +21,14 @@ export function InquiryForm() {
     const cleanEmail = email.trim();
 
     if (!cleanDomain || !cleanDomain.includes(".")) {
-      setError("Enter your official brand domain (for example, yourbrand.com).");
+      setError("Enter your agency website, such as youragency.com.");
       return;
     }
-    if (!cleanEmail || !cleanEmail.includes("@")) {
-      setError("Enter a valid corporate email address.");
+    const emailInput = event.currentTarget.querySelector<HTMLInputElement>(
+      'input[name="workEmail"]'
+    );
+    if (!cleanEmail || !emailInput?.validity.valid) {
+      setError("Enter a valid work email address.");
       return;
     }
 
@@ -35,26 +37,23 @@ export function InquiryForm() {
   }
 
   const mailtoSubject = encodeURIComponent(
-    `Clone Protection & Takedown Request: ${domain.trim()}`
+    `Account dossier inquiry for ${domain.trim()}`
   );
   const mailtoBody = encodeURIComponent(
-    `Official Brand Domain: ${domain.trim()}\nCorporate Email: ${email.trim()}\nRequested Action: ${scope}\n\nPlease run an external clone scan / initiate a free sample takedown.`
+    `Agency website: ${domain.trim()}\nWork email: ${email.trim()}\nRequest: ${request}`
   );
 
   return (
-    <div className="verify-banner inquiry-banner">
+    <div id="request-dossier" className="verify-banner inquiry-banner">
       <div className="inquiry-copy">
-        <span className="inquiry-kicker">
-          Brand Protection Intelligence · Zero Admin Access Required
-        </span>
-        <h3>Request a free sample takedown or clone scan</h3>
+        <span className="inquiry-kicker">For ecommerce agencies</span>
+        <h3>Request a sample dossier</h3>
         <p>
-          Enter your brand domain and corporate email. Our desk verifies active
-          .shop, .store, and lookalike clone storefronts targeting your catalog—or
-          executes a sample takedown once authorized.
+          Get a one-page sample or ask us to check a truck-parts distributor
+          you want to work with.
         </p>
         <p className="inquiry-direct">
-          Direct desk:{" "}
+          Email us at{" "}
           <a
             href="mailto:briefings@dataintelligency.com"
             className="verify-email-link"
@@ -68,19 +67,18 @@ export function InquiryForm() {
         {submitted ? (
           <div className="inquiry-success" role="status">
             <div className="inquiry-success-title">
-              Logged — {domain.trim()}
+              Your email draft is ready
             </div>
             <p className="inquiry-success-body">
-              Your request for <strong>{scope}</strong> is ready for{" "}
-              <strong>{email.trim()}</strong>. Send direct corporate authorization
-              to open your case immediately:
+              Open the draft to review and send your request. If you want us
+              to check a distributor, add its website before sending.
             </p>
             <div className="inquiry-success-actions">
               <a
                 href={`mailto:briefings@dataintelligency.com?subject=${mailtoSubject}&body=${mailtoBody}`}
                 className="btn-verify"
               >
-                <span>Open Pre-Filled Email</span>
+                <span>Open email draft</span>
                 <span aria-hidden="true" style={{ color: "#fbbf24" }}>
                   →
                 </span>
@@ -92,11 +90,11 @@ export function InquiryForm() {
                   setSubmitted(false);
                   setDomain("");
                   setEmail("");
-                  setScope(SCOPE_OPTIONS[0]);
+                  setRequest(REQUEST_OPTIONS[0]);
                   setError(null);
                 }}
               >
-                Check another domain
+                Start over
               </button>
             </div>
           </div>
@@ -105,7 +103,7 @@ export function InquiryForm() {
             <div className="inquiry-row">
               <div>
                 <label htmlFor="inquiry-domain" className="input-label">
-                  Official Brand Domain
+                  Agency website
                 </label>
                 <input
                   id="inquiry-domain"
@@ -116,14 +114,17 @@ export function InquiryForm() {
                     setDomain(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="yourbrand.com"
+                  placeholder="youragency.com"
+                  inputMode="url"
+                  autoComplete="url"
+                  required
                   className="text-input inquiry-input"
                 />
               </div>
 
               <div>
                 <label htmlFor="inquiry-email" className="input-label">
-                  Corporate Email
+                  Work email
                 </label>
                 <input
                   id="inquiry-email"
@@ -134,7 +135,9 @@ export function InquiryForm() {
                     setEmail(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="founder@yourbrand.com"
+                  placeholder="you@youragency.com"
+                  autoComplete="email"
+                  required
                   className="text-input inquiry-input"
                 />
               </div>
@@ -143,16 +146,16 @@ export function InquiryForm() {
             <div className="inquiry-row inquiry-row-submit">
               <div>
                 <label htmlFor="inquiry-scope" className="input-label">
-                  Enforcement Scope
+                  Request type
                 </label>
                 <select
                   id="inquiry-scope"
                   name="scope"
-                  value={scope}
-                  onChange={(e) => setScope(e.target.value)}
+                  value={request}
+                  onChange={(e) => setRequest(e.target.value)}
                   className="text-input inquiry-input"
                 >
-                  {SCOPE_OPTIONS.map((opt) => (
+                  {REQUEST_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
                     </option>
@@ -161,7 +164,7 @@ export function InquiryForm() {
               </div>
 
               <button type="submit" className="inquiry-submit-btn">
-                <span>Request Clone Scan</span>
+                <span>Prepare email</span>
                 <span aria-hidden="true">→</span>
               </button>
             </div>

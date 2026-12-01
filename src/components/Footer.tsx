@@ -13,8 +13,8 @@ export function Footer() {
               <BrandMark />
             </div>
             <p className="footer-sub">
-              Brand Protection Intelligence for DTC founders. Takedown briefings
-              &amp; LOA onboarding:{" "}
+              Part-number search evidence for ecommerce agencies serving
+              truck-parts distributors. Email us at{" "}
               <a
                 href="mailto:briefings@dataintelligency.com"
                 style={{ color: "#fbbf24" }}
@@ -25,19 +25,18 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="footer-links">
-            <Link href="/#captures">Takedown Walkthrough</Link>
-            <Link href="/#anatomy">Why Manual Fails</Link>
-            <Link href="/#deliverable">Protection Suite</Link>
-            <Link href="/portal">Client Portal</Link>
+          <nav className="footer-links" aria-label="Footer">
+            <Link href="/#captures">Search walkthrough</Link>
+            <Link href="/#anatomy">Why it matters</Link>
+            <Link href="/#deliverable">Account dossier</Link>
+            <Link href="/#faq">FAQ</Link>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Engagement Terms</Link>
-          </div>
+          </nav>
         </div>
 
         <div className="footer-bottom">
-          <span>© {year} DataIntelligency · Brand Protection Intelligence</span>
-          <span>Zero admin access required · Authorized DMCA Enforcement</span>
+          <span>© {year} DataIntelligency</span>
         </div>
       </div>
     </footer>

@@ -152,6 +152,42 @@ main {
   border-color: #fbbf24;
 }
 
+@media (max-width: 900px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-inner {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .nav-inner .brand-mark {
+    gap: 7px;
+  }
+
+  .nav-inner .brand-crest {
+    width: 26px;
+    height: 26px;
+  }
+
+  .nav-inner .brand-wordmark {
+    font-size: 14px;
+  }
+
+  .nav-portal-btn {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+
 /* Sections */
 .section {
   padding: 76px 0;
@@ -214,7 +250,6 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  opacity: 0.94;
   display: block;
 }
 
@@ -224,16 +259,15 @@ main {
   background:
     linear-gradient(
       90deg,
-      rgba(11, 14, 20, 0.96) 0%,
-      rgba(11, 14, 20, 0.86) 42%,
-      rgba(11, 14, 20, 0.35) 72%,
-      rgba(11, 14, 20, 0.18) 100%
+      rgba(11, 14, 20, 0.9) 0%,
+      rgba(11, 14, 20, 0.6) 44%,
+      transparent 74%
     ),
     linear-gradient(
       180deg,
-      rgba(11, 14, 20, 0.5) 0%,
-      rgba(11, 14, 20, 0) 22%,
-      rgba(11, 14, 20, 0.2) 78%,
+      rgba(11, 14, 20, 0.12) 0%,
+      transparent 25%,
+      transparent 78%,
       var(--bg-canvas) 100%
     );
 }
@@ -436,6 +470,13 @@ main {
   overflow: hidden;
   background: #0d121b;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.trace-stage-row .trace-stage-media,
+.deliverable-split .trace-stage-media {
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
 }
 
 .trace-stage-media img {
@@ -920,12 +961,18 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .hero-backdrop-img {
+    object-position: 83% center;
+  }
+
   .hero-backdrop-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(11, 14, 20, 0.78) 0%,
-      rgba(11, 14, 20, 0.86) 65%,
-      var(--bg-canvas) 100%
-    );
+    background:
+      linear-gradient(
+        90deg,
+        rgba(11, 14, 20, 0.94) 0%,
+        rgba(11, 14, 20, 0.78) 55%,
+        rgba(11, 14, 20, 0.56) 100%
+      ),
+      linear-gradient(180deg, transparent 65%, var(--bg-canvas) 100%);
   }
 }

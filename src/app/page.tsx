@@ -3,42 +3,42 @@ import { InquiryForm } from "@/components/InquiryForm";
 
 const DELIVERABLE_ITEMS = [
   {
-    num: "01 · Free Sample Proof",
-    title: "Verify Enforcement Before Spending a Dollar",
-    body: "Start with a free sample takedown on an active clone domain targeting your brand, or request a baseline scan showing the unauthorized storefronts running your product photos right now.",
+    num: "01 · Sample dossier",
+    title: "Run the searches yourself",
+    body: "Use the one-page sample to see which part number finds the stocked item, which returns zero, and how the manufacturer connects the two.",
   },
   {
-    num: "02 · Sprint Takedown ($499 Flat)",
-    title: "Done-For-You Multi-Layer Clone Removal",
-    body: "We act as your Authorized DMCA Agent under 17 U.S.C. § 512(c)(3)(A) to file copyright, impersonation, and registrar abuse notices across hosts, DNS registrars, search indexes, and payment gateways.",
+    num: "02 · One-distributor pilot",
+    title: "Choose a distributor you want to win",
+    body: "Share one target account. A dossier qualifies when each of four distinct in-stock products has a documented part-number search that returns zero.",
   },
   {
-    num: "03 · Ongoing Shield ($399/mo Optional)",
-    title: "24/7 Respawn Monitoring & Automatic Takedowns",
-    body: "Clone rings come back wherever stealing your ads is profitable. Continuous 24/7 sweeps catch newly registered .shop, .store, and lookalike checkouts so your team never plays whack-a-mole.",
+    num: "03 · More accounts",
+    title: "Check more distributors on your list",
+    body: "Choose the distributors your team wants to approach next. Use each qualifying dossier to show a specific search gap on a first call.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "Do you need access to our Shopify admin, Stripe, or ad accounts?",
+    question: "Do you need a login to the distributor’s systems?",
     answer:
-      "No. Detection, evidence capture, and DMCA/impersonation enforcement run 100% externally. You never share store logins, API keys, or customer data.",
+      "We check public storefronts and manufacturer catalogs. We run the same searches a buyer can make without signing in.",
   },
   {
-    question: "How can you file takedowns without us hiring an IP law firm?",
+    question: "What qualifies a distributor for a dossier?",
     answer:
-      "Under U.S. copyright law (17 U.S.C. § 512(c)(3)(A)), takedown notices may be executed by an authorized enforcement agent acting on behalf of the copyright owner. Confirming authorization from your corporate domain email empowers us to file directly—and your brand owns automatic copyright on its original product photography.",
+      "At least four distinct products must be in stock and available to order. For each product, the store’s own part number must find it, and a documented alternate part number must return zero results.",
   },
   {
-    question: "Why didn't our previous manual DMCA takedown stop them?",
+    question: "Can we start with one distributor?",
     answer:
-      "Manual one-off notices usually hit a single URL while leaving the operator's sister domains, upstream product feeds, and payment descriptors untouched. Where clones remain profitable, operators simply spin up a new .shop or .store domain days later unless monitored continuously.",
+      "Yes. Share the website of one truck-parts distributor you want to work with. You can also request the one-page sample to see how the evidence is presented.",
   },
   {
-    question: "Can we test your team on one clone store first?",
+    question: "Can the dossier tell us why search failed?",
     answer:
-      "Yes. Request a sample takedown check below or reply directly to our briefing email with confirmation from your corporate domain—we will execute an initial sample takedown to prove execution speed before any $499 sprint engagement.",
+      "The dossier shows exactly where the search failed. Your team can rerun it with the distributor and use the catalog reference to investigate how alternate part numbers reach storefront search.",
   },
 ];
 
@@ -48,28 +48,30 @@ export default function HomePage() {
       <section id="overview" className="hero">
         <div className="hero-backdrop" aria-hidden="true">
           <img
-            src="/hero-telemetry.jpg"
+            src="/hero-truck-air-spring.webp"
             alt=""
             className="hero-backdrop-img"
+            fetchPriority="high"
           />
           <div className="hero-backdrop-scrim" />
         </div>
 
         <div className="container hero-content">
           <div className="hero-left">
-            <p className="hero-kicker">Brand Protection Intelligence</p>
+            <p className="hero-kicker">
+              For ecommerce agencies
+            </p>
 
             <h1 className="hero-title">
-              Unauthorized storefronts are{" "}
+              The part is in stock.{" "}
               <span className="hero-title-accent">
-                cloning your products.
+                The search returns zero results.
               </span>
             </h1>
 
             <p className="hero-subtitle">
-              We take down lookalike clone domains across hosts, registrars, and
-              search—and monitor your catalog 24/7 to shut down new clones as
-              they appear.
+              Show a truck-parts distributor which part-number searches return
+              zero results even though the products are in stock.
             </p>
           </div>
         </div>
@@ -77,13 +79,14 @@ export default function HomePage() {
 
       <section id="captures" className="section section-trace">
         <div className="container">
-          <span className="section-label">Illustrative Takedown Sequence</span>
+          <span className="section-label">Search walkthrough</span>
           <h2 className="section-title">
-            How unauthorized clone storefronts are detected and shut down
+            Two searches for the same part
           </h2>
           <p className="section-lead">
-            Follow the complete external workflow from stolen-photo fingerprint
-            matching to multi-layer enforcement and 24/7 respawn monitoring.
+            The distributor’s own part number finds the item in stock. A
+            matching number from the manufacturer’s catalog returns zero
+            results.
           </p>
 
           <CaptureViewer />
@@ -92,44 +95,43 @@ export default function HomePage() {
 
       <section id="anatomy" className="section section-editorial">
         <div className="container">
-          <span className="section-label">Methodology · Why Clones Return</span>
+          <span className="section-label">Why it matters</span>
           <h2 className="section-title">
-            Why manual takedowns hardly deter profitable clone rings
+            Buyers bring their own part numbers
           </h2>
           <p className="section-lead">
-            Submitting an isolated form against one storefront treats the symptom,
-            not the operation. Here is why copycat rings survive one-off cleanups—and
-            how structured enforcement shuts them down.
+            A buyer may start with a number stamped on a worn part or copied
+            from a maintenance record. That number can differ from the one
+            the distributor uses.
           </p>
 
           <div className="editorial-cols">
             <article className="editorial-col">
-              <div className="editorial-step">01 · Visual Theft</div>
-              <h3 className="editorial-title">Stolen Studio Photography</h3>
+              <div className="editorial-step">Cross-references</div>
+              <h3 className="editorial-title">One part can have several numbers</h3>
               <p className="editorial-body">
-                Operators mirror your product pages on cheap .shop, .store, and
-                typosquat domains, running 70%-off ads to intercept buyers warmed
-                up by your own paid social and search campaigns.
+                The original manufacturer, an aftermarket brand, and the
+                distributor may each use a different number for the same
+                application.
               </p>
             </article>
 
             <article className="editorial-col">
-              <div className="editorial-step">02 · Rapid Respawns</div>
-              <h3 className="editorial-title">Whack-a-Mole Domain Rotation</h3>
+              <div className="editorial-step">Buyer experience</div>
+              <h3 className="editorial-title">Zero results can hide stocked parts</h3>
               <p className="editorial-body">
-                When one storefront is reported manually, syndicates deploy a
-                pre-built replacement domain using your same CDN photography within
-                days—pushing scammed customers back into your support inbox.
+                When search misses a documented match, the buyer may leave
+                thinking the distributor doesn’t carry the part.
               </p>
             </article>
 
             <article className="editorial-col">
-              <div className="editorial-step">03 · Full-Stack Enforcement</div>
-              <h3 className="editorial-title">Coordinated Takedown &amp; Watch</h3>
+              <div className="editorial-step">Agency discovery</div>
+              <h3 className="editorial-title">Give your first call a starting point</h3>
               <p className="editorial-body">
-                Under 17 U.S.C. § 512(c)(3)(A), we hit storefront hosts, DNS
-                registrars, search indexes, and payment processors together—then
-                watch 24/7 to kill respawns automatically.
+                Show the stocked part and the zero-result search side by side.
+                Ask how matching part numbers get from the catalog into
+                storefront search.
               </p>
             </article>
           </div>
@@ -138,16 +140,14 @@ export default function HomePage() {
 
       <section id="deliverable" className="section section-deliverable">
         <div className="container">
-          <span className="section-label">
-            Done-For-You Takedown Sprint &amp; 24/7 Monitoring
-          </span>
+          <span className="section-label">Account dossier</span>
           <h2 className="section-title">
-            Start with a free sample takedown—scale only when proven
+            Start with a one-page sample
           </h2>
           <p className="section-lead">
-            Zero homework for your ops or legal team. We capture the evidence,
-            prepare and file every notice as your Authorized Enforcement Agent,
-            and deliver verified offline proof across all targets.
+            See the exact searches, in-stock product listings, and manufacturer
+            references your team can use on a first call with a truck-parts
+            distributor.
           </p>
 
           <div className="deliverable-split">
@@ -163,8 +163,8 @@ export default function HomePage() {
 
             <div className="trace-stage-media">
               <img
-                src="/captures/deliverable-package.png"
-                alt="Clone takedown enforcement ledger showing offline HTTP 404 / NXDOMAIN verification alongside executive takedown brief."
+                src="/captures/account-dossier-preview-v2.png"
+                alt="Quarryline account dossier for an air spring listed at $112.80 and in stock. QL-AS4821 returns one result, and NV-4821R returns zero. The Norvale catalog links the two part numbers."
               />
             </div>
           </div>
@@ -175,8 +175,8 @@ export default function HomePage() {
 
       <section id="faq" className="section section-editorial">
         <div className="container">
-          <span className="section-label">Operator FAQ</span>
-          <h2 className="section-title">Common questions from brand founders</h2>
+          <span className="section-label">FAQ</span>
+          <h2 className="section-title">Common questions from ecommerce agencies</h2>
 
           <div className="faq-grid">
             {FAQ_ITEMS.map((item) => (

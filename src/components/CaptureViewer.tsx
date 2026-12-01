@@ -2,7 +2,6 @@ interface TraceStage {
   id: string;
   num: string;
   time: string;
-  tag: string;
   heading: string;
   explanation: string;
   image: string;
@@ -13,46 +12,42 @@ const TRACE_STAGES: TraceStage[] = [
   {
     id: "hop1",
     num: "01",
-    time: "Catalog Scrape",
-    tag: "Stolen Studio Photography",
-    heading: "Syndicates clone your product photos and deploy a lookalike domain",
+    time: "Stock check",
+    heading: "Confirm the part is in stock",
     explanation:
-      "Using perceptual visual hashing, we match your original studio photography (here shown on illustrative brand Alder & Loom) against unauthorized .shop, .store, and lookalike checkouts even when scammers alter titles to dodge keyword alerts.",
-    image: "/captures/stage1.png",
-    alt: "Visual fingerprint comparison matching Alder & Loom official CDN photography against lookalike domain alderandloomonline.shop.",
+      "Start with a product the distributor has in stock and can sell online. Record the store’s part number, listed price, and product page.",
+    image: "/captures/stage1-stock-check-v2.png",
+    alt: "Quarryline product page for truck air spring QL-AS4821 at $112.80, showing In Stock and an Add to Cart button.",
   },
   {
     id: "hop2",
     num: "02",
-    time: "Infrastructure Audit",
-    tag: "Live Fake Checkout",
-    heading: "Every clone exposes underlying host, registrar, and payment rails",
+    time: "Cross-reference",
+    heading: "Confirm the part numbers match",
     explanation:
-      "Before sending a single notice, our desk maps the clone storefront's live checkout, unedited template markers, hosting platform instance, registrar abuse desk, and linked sibling domains running the same stolen catalog.",
-    image: "/captures/stage2.png",
-    alt: "Live clone product page for Alder & Loom Shearling Tote marked down 70% alongside extracted Shopify ID and registrar telemetry.",
+      "Use a manufacturer’s catalog to confirm that an OEM or aftermarket part number matches the stocked product. Record the number exactly as printed.",
+    image: "/captures/stage2-cross-reference-v2.png",
+    alt: "Manufacturer catalog entry matching Norvale NV-4821R to distributor part QL-AS4821 for heavy-duty truck suspension.",
   },
   {
     id: "hop3",
     num: "03",
-    time: "Under 24 Hours",
-    tag: "Authorized DMCA Enforcement",
-    heading: "Multi-layer filings hit the storefront, registrar, search index, and gateway together",
+    time: "Search test",
+    heading: "Run both searches on the storefront",
     explanation:
-      "Acting as your Authorized Enforcement Agent under 17 U.S.C. § 512(c)(3)(A), we submit evidence-backed copyright and impersonation notices simultaneously across storefront hosts, domain registrars, Google Search/Shopping, and payment processors.",
-    image: "/captures/stage3.png",
-    alt: "Enforcement console showing parallel DMCA and abuse filings submitted across Shopify, Registrar, Google Search, and Payment Processors.",
+      "Search the distributor’s own part number to confirm the stocked product appears. Then search the matching number exactly as printed and record whether it returns zero results.",
+    image: "/captures/stage3-search-results-v2.png",
+    alt: "Side-by-side Quarryline searches. QL-AS4821 finds one in-stock truck air spring at $112.80. NV-4821R returns zero results.",
   },
   {
     id: "hop4",
     num: "04",
-    time: "Continuous 24/7",
-    tag: "Termination & Respawn Watch",
-    heading: "Offline proof is verified—and new clone spawns are caught immediately",
+    time: "Account dossier",
+    heading: "Put the evidence on one page",
     explanation:
-      "Because profitable clone rings immediately register replacement .shop or .store domains after a takedown, our 24/7 watch sweeps daily for respawns and queues follow-on enforcement before new clones capture holiday or ad-driven traffic.",
-    image: "/captures/stage4.png",
-    alt: "NXDOMAIN 404 offline verification for terminated clone domain alongside live 24/7 respawn feed catching replacement spawn.",
+      "Bring the in-stock listing, the catalog reference, and both search results together. Your team can rerun the searches with the distributor on a first call.",
+    image: "/captures/stage4-account-dossier-v2.png",
+    alt: "Quarryline account dossier showing the in-stock $112.80 air spring. QL-AS4821 found one result, NV-4821R found zero, and the Norvale interchange catalog links both part numbers.",
   },
 ];
 
@@ -67,9 +62,7 @@ export function CaptureViewer() {
               <span className="trace-stage-counter">
                 Stage {idx + 1}/{total}
               </span>
-              <span className="trace-stage-sub">
-                {stage.time} · {stage.tag}
-              </span>
+              <span className="trace-stage-sub">{stage.time}</span>
             </div>
             <h3 className="trace-heading">{stage.heading}</h3>
             <p className="trace-prose">{stage.explanation}</p>
